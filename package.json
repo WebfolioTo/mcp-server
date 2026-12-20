@@ -1,0 +1,50 @@
+{
+  "name": "@webfolio/mcp-server",
+  "mcpName": "io.github.WebfolioTo/mcp-server",
+  "version": "1.0.0",
+  "main": "index.js",
+  "type": "module",
+  "bin": {
+    "webfolio-mcp": "build/index.js"
+  },
+  "scripts": {
+    "build": "tsc && node -e \"require('fs').chmodSync('build/index.js', '755')\"",
+    "script:mcp-stdio-owner": "npm run build && cd ../api && npm run script:mcp-stdio-owner"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/WebfolioTo/mcp-server.git"
+  },
+  "description": "MCP server for Webfolio curated tool directory — search, fit scores, alternatives, and top charts for AI assistants.",
+  "homepage": "https://www.webfolio.to",
+  "bugs": {
+    "url": "https://www.webfolio.to"
+  },
+  "author": {
+    "name": "Webfolio",
+    "email": "contact@webfolio.to",
+    "url": "https://www.webfolio.to"
+  },
+  "files": [
+    "build"
+  ],
+  "keywords": [
+    "mcp",
+    "webfolio",
+    "tools",
+    "directory"
+  ],
+  "license": "ISC",
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.2",
+    "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "zod": "^4.3.6",
+    "@modelcontextprotocol/server": "^2.6.0"
+  }
+}

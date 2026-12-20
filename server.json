@@ -1,0 +1,57 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.WebfolioTo/mcp-server",
+  "description": "Curated tool directory for web product builders — fit scores, alternatives, and top charts.",
+  "repository": {
+    "url": "https://github.com/WebfolioTo/mcp-server",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.webfolio.to",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Optional personal access token (wf_pat_…) for account.whoami and authenticated MCP.",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ],
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@webfolio/mcp-server",
+      "version": "1.0.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "description": "Personal access token (wf_pat_…) from dashboard API tokens",
+          "isRequired": false,
+          "format": "string",
+          "isSecret": true,
+          "name": "WEBFOLIO_API_KEY"
+        },
+        {
+          "description": "Webfolio API base URL",
+          "isRequired": false,
+          "format": "string",
+          "isSecret": false,
+          "name": "WEBFOLIO_API_BASE_URL"
+        },
+        {
+          "description": "Request timeout in milliseconds",
+          "isRequired": false,
+          "format": "number",
+          "isSecret": false,
+          "name": "WEBFOLIO_REQUEST_TIMEOUT"
+        }
+      ]
+    }
+  ]
+}
